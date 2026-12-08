@@ -34,6 +34,10 @@ publish_dir = ROOT / config["publish_dir"]
 root_json = publish_dir / "catalog.json"
 
 # --- structural invariants, checked in every state ----------------------
+claude = ROOT / "CLAUDE.md"
+if not claude.is_file() or "@AGENTS.md" not in claude.read_text().splitlines():
+    err("CLAUDE.md must contain the import line @AGENTS.md")
+
 if not publish_dir.is_dir():
     err(f"publish_dir names no directory: {config['publish_dir']}")
 if not root_json.is_file():

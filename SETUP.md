@@ -117,7 +117,10 @@ Then delete `tests/test_setup.py`, remove it from the `TESTS` list in
 
 ## 10. If you are outside the portolan-sdi organization
 
-Delete `.github/workflows/repo-checks.yml`, and delete the `ops-sync` block
-from `AGENTS.md` and `CLAUDE.md`. Those enforce the portolan-sdi contribution
-contract, which is governance for that organization and not for your catalog.
+Delete `.github/workflows/repo-checks.yml` and the `ops-sync` block from
+`AGENTS.md`. Those enforce the portolan-sdi contribution contract, which is
+governance for that organization and not for your catalog.
 Keep everything below the `ops-sync:end` marker in `AGENTS.md`.
+
+Replace `CLAUDE.md` with one line: `@AGENTS.md`. Keep this file so
+Claude reads your repository instructions.

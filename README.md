@@ -70,11 +70,16 @@ python3 tests/run_all.py
 | `test_links.py` | Every relative link and asset href resolves |
 | `test_publish.py` | Nothing outside `catalog/` can be uploaded |
 | `test_upload_data.py` | Only staged files with an allowed suffix upload |
-| `test_stac_valid.py` | Valid STAC 1.1.0, via `stac-check` |
+| `test_stac_valid.py` | Valid STAC 1.1.0 and declared extensions, via `stac-node-validator` |
 | `test_conformance.py` | Portolan conformance, via `rashid` |
 
-The two validator gates skip when their tools are absent, so a clean checkout
-runs with no setup. CI installs both and enforces them.
+Both validator gates fail when their tools are absent. CI installs both.
+For local runs, install them first (Node.js 22.12.0 or newer is required):
+
+```bash
+python -m pip install 'rashid>=0.5.2,<0.6.0'
+npm install --global stac-node-validator@2.0.0
+```
 
 ## What this template does not decide
 
